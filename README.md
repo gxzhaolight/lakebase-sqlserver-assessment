@@ -14,19 +14,19 @@ A read-only PowerShell script that collects SQL Server / Azure SQL **metadata** 
 ## Run it
 ```powershell
 # Windows login, all user databases on the instance
-.\lakebase_sqlserver_assessment.ps1 -Server "myserver" -IntegratedSecurity
+.\customer_sqlserver_assessment.ps1 -Server "myserver" -IntegratedSecurity
 
 # SQL login (the password is prompted for, never typed on the command line)
-.\lakebase_sqlserver_assessment.ps1 -Server "myserver,1433" -Credential (Get-Credential)
+.\customer_sqlserver_assessment.ps1 -Server "myserver,1433" -Credential (Get-Credential)
 
 # Azure SQL Database with a Microsoft Entra ID token, one database
 $env:MSSQL_ACCESS_TOKEN = (az account get-access-token --resource https://database.windows.net/ --query accessToken -o tsv)
-.\lakebase_sqlserver_assessment.ps1 -Server "myserver.database.windows.net" -Database "mydb" -DbType azure-sql-database
+.\customer_sqlserver_assessment.ps1 -Server "myserver.database.windows.net" -Database "mydb" -DbType azure-sql-database
 
 # Only some databases, and skip the size sampling
-.\lakebase_sqlserver_assessment.ps1 -Server "myserver" -IntegratedSecurity -IncludeDatabases "db1,db2" -NoSizeEstimate
+.\customer_sqlserver_assessment.ps1 -Server "myserver" -IntegratedSecurity -IncludeDatabases "db1,db2" -NoSizeEstimate
 ```
-Full options: `.\lakebase_sqlserver_assessment.ps1 -Help`
+Full options: `.\customer_sqlserver_assessment.ps1 -Help`
 
 ## After the run
 1. The script creates a ZIP in the current directory (or `-OutputDir`).
